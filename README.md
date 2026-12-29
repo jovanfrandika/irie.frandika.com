@@ -22,3 +22,7 @@ Pushes to `main` (that is, merged PRs) deploy automatically through
 `.github/workflows/deploy.yml`. It needs a `CLOUDFLARE_API_TOKEN` repo secret.
 
 Everything lives in `public/`. There are no build steps, trackers or external requests.
+
+## License
+
+[Apache License 2.0](LICENSE)
