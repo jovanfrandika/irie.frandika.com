@@ -1,0 +1,81 @@
+.page { width: 100%; min-width: 0; max-width: 1080px; margin: 0 auto; padding: 0 2.5rem 4rem; }
+@media (max-width: 600px) { .page { padding: 0 1.25rem 3rem; } }
+
+/* ---------- hero ---------- */
+.hero { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2.5rem; padding: 4rem 0 3.5rem; align-items: center; }
+.hero > * { min-width: 0; }
+@media (min-width: 760px) { .hero { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); padding: 5.5rem 0 4rem; } }
+.name {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(3.6rem, 13vw, 9.5rem);
+  line-height: 0.92;
+  letter-spacing: -0.02em;
+  margin: 0.4rem 0 0.6rem;
+}
+.tagline { font-family: var(--serif); font-size: clamp(1.6rem, 3.6vw, 2.2rem); line-height: 1.1; margin: 0 0 1.2rem; }
+.lede { color: var(--muted); max-width: 56ch; font-size: 0.98rem; margin-bottom: 1.8rem; }
+.actions { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+
+/* ---------- terminal with halftone visualizer ---------- */
+.terminal { margin: 0; border: 2px solid var(--ink); background: var(--paper); font: 0.78rem/1.5 var(--mono); min-width: 0; }
+.tabs { display: flex; gap: 0.9rem; padding: 0.55rem 0.8rem; border-bottom: 1px solid var(--rule); color: var(--muted); white-space: nowrap; overflow: hidden; }
+.brand { color: var(--ink); font-weight: 700; }
+.tabOn { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+.track { text-align: center; padding: 1.1rem 0.8rem 0.4rem; }
+.trackName { font-family: var(--serif); font-size: 1.6rem; line-height: 1; color: var(--ink); }
+.trackArtist { color: var(--muted); margin-top: 0.35rem; }
+.viz { display: flex; align-items: flex-end; justify-content: center; gap: 4px; height: 170px; padding: 0.8rem 0.8rem 0; }
+/* Each bar is a halftone dot screen; animate its height (not a scale) so the
+   dots stay round. */
+.viz span {
+  flex: 0 1 16px;
+  height: calc(var(--hi) * 100%);
+  background-image: var(--dots);
+  background-size: 8px 8px;
+  background-position: left bottom;
+  animation: pulse 1s ease-in-out infinite alternate;
+}
+@keyframes pulse { from { height: calc(var(--lo) * 100%); } to { height: calc(var(--hi) * 100%); } }
+@media (prefers-reduced-motion: reduce) { .viz span { animation: none; } }
+.player { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 0.8rem; align-items: center; padding: 0.8rem; border-top: 1px solid var(--rule); color: var(--muted); }
+.player span:first-child { color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.progress { height: 2px; background: linear-gradient(to right, var(--ink) 34%, var(--rule) 34%); }
+
+/* ---------- ornament ---------- */
+.ornament { display: flex; align-items: center; gap: 1rem; color: var(--ink); margin: 1rem 0; }
+.ornament span { flex: 1; height: 1px; background: var(--rule); }
+
+/* ---------- sections ---------- */
+.section { padding: 3rem 0 3.5rem; }
+.headline {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(2.6rem, 7vw, 5.2rem);
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+  margin: 0.5rem 0 2.5rem;
+  max-width: 16ch;
+  text-wrap: balance;
+}
+.features { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0; margin: 0; }
+@media (min-width: 760px) { .features { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 3rem; } }
+.feature { border-top: 1px solid var(--rule); padding: 1.2rem 0 1.4rem; }
+.feature dt { font-family: var(--serif); font-size: 2rem; line-height: 1; font-weight: 400; margin-bottom: 0.5rem; }
+.feature dd { margin: 0; color: var(--muted); font-size: 0.95rem; max-width: 46ch; }
+
+/* ---------- install ---------- */
+.steps { list-style: none; padding: 0; margin: 0; counter-reset: step; }
+.steps li { display: grid; gap: 0.6rem; border-top: 1px solid var(--rule); padding: 1.3rem 0 1.4rem; }
+.steps li:last-child { border-bottom: 2px solid var(--ink); }
+.stepTitle { font-family: var(--serif); font-size: 2rem; line-height: 1; }
+.stepNote { color: var(--muted); font-size: 0.95rem; }
+.command { display: flex; align-items: center; gap: 0.8rem; max-width: 100%; border: 1px solid var(--ink); padding: 0.5rem 0.5rem 0.5rem 0.9rem; background: var(--paper); }
+.command code { flex: 1; min-width: 0; overflow-x: auto; white-space: nowrap; background: none; padding: 0; font-size: 0.88rem; }
+.prompt { color: var(--muted); }
+.copy { flex: none; min-height: 36px; padding: 0 1rem; border: 1px solid var(--ink); border-radius: 999px; background: var(--ink); color: var(--paper); font: 0.85rem var(--sans); cursor: pointer; }
+.copy:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+.inline { justify-self: start; font-size: 0.9rem; }
+.fine { color: var(--muted); font-size: 0.85rem; margin-top: 1.6rem; max-width: 70ch; }
+/* Phones: half as many bars, so each stays two dots wide. */
+@media (max-width: 600px) { .viz span:nth-child(even) { display: none; } }

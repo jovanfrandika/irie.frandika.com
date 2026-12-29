@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>irie · Login</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <main class="center">
+    <div class="panel">
+      <a class="logo" href="/"><b>i</b><b>r</b><b>i</b><b>e</b></a>
+
+      <div id="forwarding" hidden>
+        <h1><span class="spinner"></span>Finishing login…</h1>
+        <p>Handing you back to irie on this computer.</p>
+        <p>If you see a connection error, irie isn't running on this computer (for example, you're logged in over SSH). Go back to this page and paste the link below into irie's terminal.</p>
+      </div>
+
+      <div id="paste" hidden>
+        <h1>Almost there</h1>
+        <p>Copy this link and paste it into the terminal where irie is waiting:</p>
+      </div>
+
+      <div id="urlwrap" hidden>
+        <div class="urlbox">
+          <code id="cburl"></code>
+          <button class="copy" data-copy="cburl">Copy</button>
+        </div>
+        <p class="fine">The code only works on the machine that started the login, so it's safe if someone else sees it.</p>
+      </div>
+
+      <div id="denied" hidden>
+        <h1>Login cancelled</h1>
+        <p class="err" id="errmsg"></p>
+        <p>Run <code>irie login</code> to try again.</p>
+      </div>
+
+      <div id="idle" hidden>
+        <h1>Nothing to do here</h1>
+        <p>This page finishes logging in to irie. Start from your terminal with <code>irie login</code>.</p>
+        <p><a href="/">What's irie? →</a></p>
+      </div>
+    </div>
+  </main>
+  <script src="/callback.js"></script>
+  <script src="/main.js"></script>
+</body>
+</html>
